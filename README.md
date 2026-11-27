@@ -1,4 +1,4 @@
-# Tiêu Đao Badminton - Hệ Thống Bán Lẻ, Đào Tạo & Dịch Vụ Cầu Lông Chuyên Nghiệp
+# Tổ Buôn Badminton - Hệ Thống Bán Lẻ, Đào Tạo & Dịch Vụ Cầu Lông Chuyên Nghiệp
 
 [![.NET 8](https://img.shields.io/badge/.NET-8.0-blue.svg)](https://dotnet.microsoft.com/download/dotnet/8.0)
 [![ASP.NET Core](https://img.shields.io/badge/ASP.NET%20Core-MVC-purple.svg)](https://docs.microsoft.com/aspnet/core)
@@ -9,7 +9,7 @@
 [![CKEditor 5](https://img.shields.io/badge/WYSIWYG-CKEditor%205-orange.svg)](https://ckeditor.com/)
 [![SMTP Email](https://img.shields.io/badge/Notification-SMTP%20Email-teal.svg)](https://learn.microsoft.com/en-us/dotnet/api/system.net.mail.smtpclient)
 
-> **Tiêu Đao Badminton** là nền tảng thương mại điện tử và giải pháp quản lý chuỗi bán lẻ thiết bị cầu lông (vợt, giày, quần áo, phụ kiện), kết hợp học viện đào tạo cầu lông và dịch vụ căng cước chuẩn thi đấu quốc tế BWF. Hệ thống được xây dựng trên nền tảng **ASP.NET Core 8.0 MVC**, tích hợp đồng bộ kho hàng theo biến thể, ảnh preview tự động đổi theo màu sắc sản phẩm, áp dụng Mã giảm giá (Voucher) trực tiếp tại trang Thanh toán, Cấu hình Ngân hàng & mã VietQR động trong Admin, Bảng xếp hạng VĐV Việt Nam & Thế giới kèm hồ sơ lịch sử dùng vợt, Đăng ký khóa học trực tuyến gửi thẳng về Email Admin, Trợ lý tư vấn chọn vợt AI, Chatbot tra cứu tồn kho thực tế và phân hệ Quản trị Enterprise Admin Pro.
+> **Tổ Buôn Badminton** là nền tảng thương mại điện tử và giải pháp quản lý bán lẻ thiết bị cầu lông (vợt, giày, quần áo, phụ kiện), kết hợp học viện đào tạo cầu lông và dịch vụ căng cước điện tử 4 nút. Hệ thống được xây dựng trên nền tảng **ASP.NET Core 8.0 MVC** (13 bảng nghiệp vụ + cụm bảng xác thực ASP.NET Core Identity), tích hợp đồng bộ kho hàng theo biến thể có giao dịch ACID, ảnh preview tự động đổi theo màu sắc sản phẩm, áp dụng Mã giảm giá (Voucher) trực tiếp tại trang Thanh toán, Cấu hình Ngân hàng & mã VietQR động trong Admin (giới hạn quyền `Admin`), Bảng xếp hạng 22 hồ sơ VĐV/cặp đôi Việt Nam & Thế giới kèm lịch sử dùng vợt, Đăng ký khóa học trực tuyến gửi thẳng về Email Admin, Công cụ gợi ý chọn vợt theo tập luật trọng số, Chatbot tra cứu tồn kho thực tế và phân hệ Quản trị.
 
 ---
 
@@ -36,8 +36,8 @@ Dự án giải quyết trọn vẹn bài toán đặc thù của hệ sinh thá
 - **Quản lý phân loại đa chiều (Màu sắc & Kích cỡ) kèm Ảnh Preview theo màu:** Mỗi cây vợt, đôi giày hoặc bộ trang phục có đồng thời thông số Màu sắc, Ảnh đại diện theo đúng màu (`ProductVariant.ImageUrl`) và Kích cỡ/Trọng lượng (`3U-G5`, `4U-G5`, size giày `38`–`44`, size áo `S`/`M`/`L`/`XL`/`XXL`).
 - **Bảng xếp hạng VĐV Việt Nam & Thế giới gắn liền với Vũ khí thi đấu (`/Bang-Xep-Hang`):** Tra cứu thứ hạng BWF, điểm tích lũy, mức căng cước thực tế và toàn bộ lịch sử từng thời kỳ sử dụng vợt của các tuyển thủ Việt Nam (*Nguyễn Thùy Linh, Nguyễn Tiến Minh, Lê Đức Phát...*) và siêu sao thế giới (*Viktor Axelsen, Shi Yu Qi, An Se Young, Lin Dan, Lee Chong Wei...*), kết nối trực tiếp tới sản phẩm đang bán tại cửa hàng.
 - **Học viện Đào tạo Cầu lông Cơ bản & Nâng cao (`/Dang-Ky-Khoa-Hoc`):** Cung cấp lộ trình học bài bản (Gói Cơ Bản & Gói Nâng Cao); khi học viên đăng ký sẽ tự động bắn Email HTML về hộp thư của Admin và lưu hồ sơ vào hệ thống quản trị.
-- **Hệ thống Voucher Giảm Giá & Cổng VietQR Động theo Cấu hình Ngân hàng Admin:** Khách hàng áp dụng mã giảm giá theo số tiền cố định (`Fixed`) hoặc phần trăm (`Percent`) ngay trên trang Thanh toán qua AJAX; mã VietQR chuyển khoản tự động sinh theo tài khoản ngân hàng đang kích hoạt trong `/Admin/BankSettings`.
-- **Tính toán lãi suất & đối chiếu tài chính thực tế:** Quản lý phiếu nhập kho riêng biệt, tính toán tỷ suất lợi nhuận gộp (**Profit Margin %**) và chênh lệch giá vốn (**Markup %**) dựa trên giá nhập và giá bán.
+- **Hệ thống Voucher Giảm Giá & Cổng VietQR Động theo Cấu hình Ngân hàng Admin:** Khách hàng áp dụng mã giảm giá theo số tiền cố định (`Fixed`) hoặc phần trăm (`Percent`) ngay trên trang Thanh toán qua AJAX; mã VietQR chuyển khoản tự động sinh theo tài khoản ngân hàng đang kích hoạt trong `/Admin/BankSettings` (chỉ vai trò `Admin` được phép thay đổi).
+- **Tính toán tỷ suất lợi nhuận & đối chiếu tài chính:** Quản lý phiếu nhập kho riêng biệt, tính giá vốn bình quân gia quyền từ phiếu nhập (hoặc tạm ước lượng định mức 62% giá niêm yết khi chưa có phiếu), từ đó tính **Biên lợi nhuận gộp (Profit Margin %)** và **Tỷ lệ lãi trên giá vốn (Markup %)**.
 - **Giao diện chuẩn hóa 100% Bootstrap Icons:** Toàn bộ giao diện khách hàng và trang quản trị sử dụng hệ thống biểu tượng vector **Bootstrap Icons 1.11** sắc nét, hoàn toàn không sử dụng emoji.
 
 ---
@@ -75,19 +75,19 @@ Dự án giải quyết trọn vẹn bài toán đặc thù của hệ sinh thá
   - Tích hợp bảng so sánh chương trình học và biểu mẫu đăng ký tương tác trực tiếp.
   - **Gửi Email tự động về Admin:** Ngay khi học viên hoàn tất đăng ký, hệ thống tự động gửi Email HTML chi tiết về địa chỉ `AdminEmail` (kèm `ReplyTo` tới email học viên), gửi email xác nhận cho học viên và lưu vào hộp thư quản trị `/Admin/Contacts`.
 
-* **Trợ Lý Tư Vấn Chọn Vợt AI (`/Tu-Van-Chon-Vot`) & Dịch Vụ Căng Cước 4 Nút (`/Dich-Vu-Cang-Cuoc`):**
-  - Phân tích lối chơi, lực cổ tay và ngân sách để chấm điểm độ tương thích và gợi ý mẫu vợt phù hợp nhất.
+* **Tư Vấn Chọn Vợt Theo Tập Luật (`/Tu-Van-Chon-Vot`) & Dịch Vụ Căng Cước 4 Nút (`/Dich-Vu-Cang-Cuoc`):**
+  - Chấm điểm trọng số đa tiêu chí theo lối đánh (*Tấn công Smash, Công thủ toàn diện, Phản tạt tốc độ*), lực cổ tay và ngân sách để gợi ý mẫu vợt phù hợp nhất.
   - Bảng giá các dòng cước chính hãng (*Yonex BG65, BG65Ti, BG80 Power, Nanogy 98, Aerobite, Li-Ning No.1, Kizuna Z63X*) và dịch vụ Spa/Hàn vợt carbon.
 
-* **Widget Tiện Ích Nổi 3-Trong-1 & Chatbot Tư Vấn Tồn Kho (`/api/Chatbot/Ask`):**
+* **Widget Tiện Ích Nổi 3-Trong-1 & Chatbot Tra Cứu Tồn Kho (`/api/Chatbot/Ask`):**
   - Tích hợp nút Lên đầu trang, nút Gọi Hotline và cửa sổ Chatbot trực tuyến.
-  - Chatbot truy vấn trực tiếp cơ sở dữ liệu SQL Server để báo giá khuyến mãi, màu sắc/size và số lượng tồn kho thực tế.
+  - Chatbot phân tích từ khóa và truy vấn trực tiếp cơ sở dữ liệu SQL Server để báo giá khuyến mãi, màu sắc/size và số lượng tồn kho thực tế.
 
 * **Giỏ Hàng, Mã Giảm Giá (Voucher), VietQR Động & Thanh Toán SMTP Email (`/Checkout`):**
-  - **Áp dụng Mã giảm giá / Voucher tức thì (AJAX - `/Checkout/CheckCoupon`):** Cho phép khách hàng nhập mã giảm giá hoặc bấm chọn trực tiếp từ danh sách Voucher đang có sẵn (`TIEUDAO50`, `YONEX10`, `PRO200K`, `VIP300K`), tự động kiểm tra giá trị đơn tối thiểu, hạn sử dụng, số lượt còn lại và khấu trừ trực tiếp vào tổng thanh toán.
+  - **Áp dụng Mã giảm giá / Voucher tức thì (AJAX - `/Checkout/CheckCoupon`):** Cho phép khách hàng nhập mã giảm giá hoặc bấm chọn trực tiếp từ danh sách Voucher đang có sẵn (`TOBUON50`, `YONEX10`, `PRO200K`, `VIP300K`), tự động kiểm tra giá trị đơn tối thiểu, hạn sử dụng, số lượt còn lại và khấu trừ trực tiếp vào tổng thanh toán.
   - **Chuyển khoản Ngân hàng VietQR Động:** Hiển thị thông tin tài khoản thụ hưởng ngay khi chọn phương thức chuyển khoản và tự động sinh mã QR chuẩn Napas (`img.vietqr.io`) theo đúng số tiền sau giảm giá cùng cấu hình ngân hàng mà Admin thiết lập.
   - **Địa chỉ hành chính 2 cấp sau sáp nhập:** Tích hợp API hành chính Việt Nam mới (`https://provinces.open-api.vn/api/v2`) gồm 2 cấp: **Tỉnh / Thành phố** -> **Phường / Xã / Đặc khu**.
-  - Tự động trừ tồn kho biến thể, cập nhật lượt dùng Voucher và gửi Email HTML xác nhận đơn hàng (kèm thông tin giảm giá) cho cả Khách hàng và Admin.
+  - Kiểm tra tồn kho trước khi chốt đơn, thực thi giao dịch ACID trừ tồn kho biến thể, cập nhật lượt dùng Voucher và gửi Email HTML xác nhận đơn hàng cho cả Khách hàng và Admin.
 
 ---
 
@@ -105,9 +105,9 @@ Dự án giải quyết trọn vẹn bài toán đặc thù của hệ sinh thá
 * **Quản Lý Sản Phẩm, Kho Hàng & Ảnh Theo Màu (`/Admin/Products` & `/Admin/StockReceipts`):**
   - Quản lý danh sách sản phẩm, nhập nhanh tồn kho trực tiếp qua Modal hoặc lập Phiếu nhập kho đầy đủ nguồn gốc/giá vốn.
   - Cho phép tải ảnh hoặc gắn URL ảnh riêng cho từng biến thể màu sắc (`VariantImageUrls`).
-  - Báo cáo đối chiếu lãi suất bán & nhập (`/Admin/StockReceipts/Report`) tính toán tự động **Profit Margin (%)** và **Markup (%)**:
-    $$\text{Profit Margin (\%)} = \frac{\text{Giá bán} - \text{Giá nhập}}{\text{Giá bán}} \times 100\%$$
-    $$\text{Markup (\%)} = \frac{\text{Giá bán} - \text{Giá nhập}}{\text{Giá nhập}} \times 100\%$$
+  - Báo cáo đối chiếu tỷ suất lợi nhuận bán & nhập (`/Admin/StockReceipts/Report`) tính toán tự động **Profit Margin (%)** và **Markup (%)** dựa trên giá vốn bình quân gia quyền:
+    $$\text{Profit Margin (\%)} = \frac{\text{Giá bán} - \text{Giá vốn}}{\text{Giá bán}} \times 100\%$$
+    $$\text{Markup (\%)} = \frac{\text{Giá bán} - \text{Giá vốn}}{\text{Giá vốn}} \times 100\%$$
 
 * **Quản Lý Mã Giảm Giá / Voucher (`/Admin/Coupons`):**
   - Tạo mới, chỉnh sửa, tạm khóa/kích hoạt hoặc xóa mã giảm giá.
@@ -255,7 +255,10 @@ erDiagram
         int Id PK
         string FullName
         string Phone
+        string Email
         string Address
+        string PaymentMethod
+        decimal ShippingFee
         string CouponCode
         decimal DiscountAmount
         decimal Total
@@ -343,7 +346,7 @@ Mở tệp `appsettings.json` tại thư mục gốc của dự án để kiểm
     "Host": "smtp.gmail.com",
     "Port": 587,
     "EnableSsl": true,
-    "SenderName": "Tiêu Đao Badminton Pro",
+    "SenderName": "Tổ Buôn Badminton Pro",
     "SenderEmail": "your-email@gmail.com",
     "AppPassword": "your-16-char-app-password",
     "AdminEmail": "admin@shop.com"
@@ -398,7 +401,7 @@ Khi sao chép hoặc clone dự án sang một máy tính mới, chỉ cần th�
 
 | Vai trò (Role) | Tài khoản (Email) | Mật khẩu (Password) | Quyền hạn |
 | :--- | :--- | :--- | :--- |
-| **Quản trị viên (Admin)** | `admin@shop.com` | `Admin@12345` | Toàn quyền quản trị Dashboard, đơn hàng, kho hàng, phiếu nhập, bài viết, liên hệ & khóa học, tài khoản |
+| **Quản trị viên (Admin)** | `admin@shop.com` | `Admin@12345` | Toàn quyền quản trị hệ thống, bao gồm Cấu hình Ngân hàng VietQR và Quản lý Tài khoản *(chỉ dùng cho môi trường phát triển/demo, bắt buộc đổi mật khẩu khi triển khai thực tế)* |
 
 ---
 
@@ -413,12 +416,12 @@ Khi sao chép hoặc clone dự án sang một máy tính mới, chỉ cần th�
 - Hệ thống lưu hồ sơ vào bảng `ContactMessages` (hiển thị ngay trên bộ đếm Sidebar Admin `/Admin/Contacts`) đồng thời gọi `OrderNotificationEmailService.SendCourseRegistrationNotificationAsync` để gửi Email HTML chi tiết về hộp thư của Admin và gửi email xác nhận mã hồ sơ `#KHxxxx` cho học viên.
 
 ### 3. Bảng Xếp Hạng VĐV & Ánh Xạ Sản Phẩm Tự Động (`/Bang-Xep-Hang`)
-- `RankingController` tổng hợp dữ liệu 16 VĐV và cặp đôi hàng đầu Việt Nam, Thế giới và Huyền thoại BWF cùng lịch sử các đời vợt từng sử dụng.
+- `RankingController` tổng hợp dữ liệu 22 hồ sơ VĐV và cặp đôi tiêu biểu Việt Nam (6), Thế giới hiện tại (10) và Huyền thoại BWF (6) cùng lịch sử các đời vợt từng sử dụng.
 - Hệ thống tự động đối chiếu tên vợt của từng VĐV với bảng `Products` trong cơ sở dữ liệu để hiển thị giá bán thực tế và tạo liên kết mua hàng trực tiếp tới đúng mẫu vợt đó tại cửa hàng.
 
 ### 4. Cơ Chế Áp Dụng Mã Giảm Giá (Voucher) & Cổng VietQR Động (`/Checkout`, `/Admin/Coupons`, `/Admin/BankSettings`)
 - **Mã giảm giá mẫu được khởi tạo tự động:**
-  - `TIEUDAO50`: Giảm 50.000đ cho đơn từ 500.000đ.
+  - `TOBUON50`: Giảm 50.000đ cho đơn từ 500.000đ.
   - `YONEX10`: Giảm 10% (tối đa 300.000đ) cho đơn từ 1.500.000đ.
   - `PRO200K`: Giảm 200.000đ cho đơn từ 3.000.000đ.
   - `VIP300K`: Giảm 300.000đ cho đơn từ 5.000.000đ.
@@ -429,6 +432,6 @@ Khi sao chép hoặc clone dự án sang một máy tính mới, chỉ cần th�
 
 ## Bản Quyền & Tác Giả
 
-- **Dự Án:** Đồ Án Môn Học - Hệ Thống Bán Lẻ, Đào Tạo & Quản Lý Dụng Cụ Cầu Lông Tiêu Đao
+- **Dự Án:** Đồ Án Tốt Nghiệp - Hệ Thống Bán Lẻ, Đào Tạo & Dịch Vụ Cầu Lông Tổ Buôn Badminton
 - **Nền tảng phát triển:** ASP.NET Core 8.0 MVC
 - **Năm thực hiện:** 2026

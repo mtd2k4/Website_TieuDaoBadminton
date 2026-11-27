@@ -132,6 +132,22 @@ namespace tieudaobadminton.Controllers
 
             var grandTotal = Math.Max(0, total + shipping - discountAmount);
 
+            // Kiểm tra số lượng tồn kho thực tế của từng biến thể trước khi tạo đơn (ngăn bán vượt tồn kho)
+            foreach (var item in cart)
+            {
+                if (item.VariantId.HasValue)
+                {
+                    var vCheck = await _db.ProductVariants.AsNoTracking()
+                        .FirstOrDefaultAsync(v => v.Id == item.VariantId.Value);
+                    if (vCheck == null || vCheck.Stock < item.Quantity)
+                    {
+                        var remain = vCheck?.Stock ?? 0;
+                        ModelState.AddModelError(string.Empty,
+                            $"Sản phẩm '{item.ProductName}' ({item.Color ?? "-"} / {item.Size ?? "-"}) hiện chỉ còn {remain} chiếc trong kho, không đủ số lượng {item.Quantity} yêu cầu.");
+                    }
+                }
+            }
+
             if (!ModelState.IsValid)
             {
                 vm.Items = cart;
@@ -143,76 +159,89 @@ namespace tieudaobadminton.Controllers
                 return View(vm);
             }
 
-            // 1. Tạo đơn hàng mới
+            // 1. Tạo đơn hàng, chi tiết đơn và trừ tồn kho trong một giao dịch (Transaction ACID)
             var userId = User?.FindFirstValue(ClaimTypes.NameIdentifier) ?? (User?.Identity?.IsAuthenticated == true ? User.Identity.Name! : "guest");
             var emailTrimmed = vm.Email?.Trim() ?? "";
+            var paymentMethod = string.IsNullOrWhiteSpace(vm.PaymentMethod) ? "COD" : vm.PaymentMethod.Trim();
             var extraInfo = new List<string>();
-            if (!string.IsNullOrWhiteSpace(emailTrimmed))
-                extraInfo.Add($"Email: {emailTrimmed}");
-            if (appliedCoupon != null && discountAmount > 0)
-                extraInfo.Add($"Voucher: {appliedCoupon.Code} (-{discountAmount:n0}đ)");
             if (!string.IsNullOrWhiteSpace(vm.Note))
                 extraInfo.Add($"Ghi chú: {vm.Note.Trim()}");
 
-            var order = new Order
+            Order order;
+            await using (var tx = await _db.Database.BeginTransactionAsync())
             {
-                UserId = userId,
-                FullName = vm.FullName.Trim(),
-                Phone = vm.Phone.Trim(),
-                Address = extraInfo.Count > 0
-                    ? $"{vm.Address.Trim()} ({string.Join(" | ", extraInfo)})"
-                    : vm.Address.Trim(),
-                CouponCode = appliedCoupon?.Code,
-                DiscountAmount = discountAmount,
-                Total = grandTotal,
-                Status = "Pending",
-                CreatedAt = DateTime.UtcNow
-            };
-
-            _db.Orders.Add(order);
-
-            // Tăng số lượt sử dụng mã giảm giá
-            if (appliedCoupon != null)
-            {
-                appliedCoupon.UsedCount += 1;
-            }
-
-            await _db.SaveChangesAsync();
-
-            // 2. Thêm từng mục OrderItem và trừ tồn kho Variant
-            foreach (var item in cart)
-            {
-                var orderItem = new OrderItem
+                order = new Order
                 {
-                    OrderId = order.Id,
-                    VariantId = item.VariantId,
-                    ProductName = item.ProductName,
-                    Size = item.Size,
-                    Color = item.Color,
-                    UnitPrice = item.UnitPrice,
-                    Quantity = item.Quantity
+                    UserId = userId,
+                    FullName = vm.FullName.Trim(),
+                    Phone = vm.Phone.Trim(),
+                    Email = string.IsNullOrWhiteSpace(emailTrimmed) ? null : emailTrimmed,
+                    Address = extraInfo.Count > 0
+                        ? $"{vm.Address.Trim()} ({string.Join(" | ", extraInfo)})"
+                        : vm.Address.Trim(),
+                    PaymentMethod = paymentMethod,
+                    ShippingFee = shipping,
+                    CouponCode = appliedCoupon?.Code,
+                    DiscountAmount = discountAmount,
+                    Total = grandTotal,
+                    Status = "Pending",
+                    CreatedAt = DateTime.UtcNow
                 };
-                _db.OrderItems.Add(orderItem);
 
-                // Trừ tồn kho nếu có variant
-                if (item.VariantId.HasValue)
+                _db.Orders.Add(order);
+
+                if (appliedCoupon != null)
                 {
-                    var variant = await _db.ProductVariants.FindAsync(item.VariantId.Value);
-                    if (variant != null)
+                    appliedCoupon.UsedCount += 1;
+                }
+
+                await _db.SaveChangesAsync();
+
+                // 2. Thêm từng mục OrderItem và trừ tồn kho biến thể
+                foreach (var item in cart)
+                {
+                    var orderItem = new OrderItem
                     {
-                        variant.Stock = Math.Max(0, variant.Stock - item.Quantity);
+                        OrderId = order.Id,
+                        VariantId = item.VariantId,
+                        ProductName = item.ProductName,
+                        Size = item.Size,
+                        Color = item.Color,
+                        UnitPrice = item.UnitPrice,
+                        Quantity = item.Quantity
+                    };
+                    _db.OrderItems.Add(orderItem);
+
+                    if (item.VariantId.HasValue)
+                    {
+                        var variant = await _db.ProductVariants.FindAsync(item.VariantId.Value);
+                        if (variant == null || variant.Stock < item.Quantity)
+                        {
+                            await tx.RollbackAsync();
+                            ModelState.AddModelError(string.Empty,
+                                $"Sản phẩm '{item.ProductName}' vừa thay đổi số lượng tồn kho. Vui lòng kiểm tra lại giỏ hàng.");
+                            vm.Items = cart;
+                            vm.TotalAmount = total;
+                            vm.ShippingFee = shipping;
+                            vm.DiscountAmount = discountAmount;
+                            vm.AvailableCoupons = await GetActiveCouponsAsync();
+                            vm.BankSetting = await GetActiveBankSettingAsync();
+                            return View(vm);
+                        }
+                        variant.Stock -= item.Quantity;
                     }
                 }
-            }
 
-            await _db.SaveChangesAsync();
+                await _db.SaveChangesAsync();
+                await tx.CommitAsync();
+            }
 
             // 3. Gửi thông báo Email SMTP về cho Khách hàng (User) và Quản trị viên (Admin)
             var emailSent = await _emailService.SendOrderNotificationsAsync(
                 order,
                 cart,
                 emailTrimmed,
-                vm.PaymentMethod,
+                paymentMethod,
                 shipping
             );
 
@@ -223,7 +252,7 @@ namespace tieudaobadminton.Controllers
             HttpContext.Session.Remove(CART_KEY);
 
             // 5. Chuyển hướng tới trang đặt hàng thành công
-            return RedirectToAction(nameof(Success), new { id = order.Id, method = vm.PaymentMethod });
+            return RedirectToAction(nameof(Success), new { id = order.Id, method = paymentMethod });
         }
 
         [HttpGet]
@@ -238,7 +267,7 @@ namespace tieudaobadminton.Controllers
                 return NotFound();
             }
 
-            ViewBag.PaymentMethod = method ?? "COD";
+            ViewBag.PaymentMethod = !string.IsNullOrWhiteSpace(method) ? method : order.PaymentMethod;
             ViewBag.BankSetting = await GetActiveBankSettingAsync();
             return View(order);
         }

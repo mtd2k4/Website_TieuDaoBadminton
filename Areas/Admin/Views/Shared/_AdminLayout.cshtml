@@ -91,7 +91,7 @@
                     <a class="admin-nav-item @(currentCtrl == "StockReceipts" && currentAct == "Report" ? "active" : "")"
                        asp-area="Admin" asp-controller="StockReceipts" asp-action="Report">
                         <span class="nav-icon-box"><i class="bi bi-graph-up-arrow"></i></span>
-                        <span>Báo cáo Lãi suất (%)</span>
+                        <span>Tỷ suất lợi nhuận (%)</span>
                     </a>
 
                     <a class="admin-nav-item @(currentCtrl == "Coupons" ? "active" : "")"
@@ -100,11 +100,14 @@
                         <span>Mã giảm giá (Voucher)</span>
                     </a>
 
-                    <a class="admin-nav-item @(currentCtrl == "BankSettings" ? "active" : "")"
-                       asp-area="Admin" asp-controller="BankSettings" asp-action="Index">
-                        <span class="nav-icon-box"><i class="bi bi-bank2"></i></span>
-                        <span>Cấu hình Ngân hàng</span>
-                    </a>
+                    @if (User?.IsInRole("Admin") == true)
+                    {
+                        <a class="admin-nav-item @(currentCtrl == "BankSettings" ? "active" : "")"
+                           asp-area="Admin" asp-controller="BankSettings" asp-action="Index">
+                            <span class="nav-icon-box"><i class="bi bi-bank2"></i></span>
+                            <span>Cấu hình Ngân hàng</span>
+                        </a>
+                    }
 
                     <div class="admin-nav-group-title">DANH MỤC & ĐỐI TÁC</div>
 
@@ -138,11 +141,14 @@
                         }
                     </a>
 
-                    <a class="admin-nav-item @(currentCtrl == "Accounts" ? "active" : "")"
-                       asp-area="Admin" asp-controller="Accounts" asp-action="Index">
-                        <span class="nav-icon-box"><i class="bi bi-people-fill"></i></span>
-                        <span>Tài khoản & Phân quyền</span>
-                    </a>
+                    @if (User?.IsInRole("Admin") == true)
+                    {
+                        <a class="admin-nav-item @(currentCtrl == "Accounts" ? "active" : "")"
+                           asp-area="Admin" asp-controller="Accounts" asp-action="Index">
+                            <span class="nav-icon-box"><i class="bi bi-people-fill"></i></span>
+                            <span>Tài khoản & Phân quyền</span>
+                        </a>
+                    }
                 </nav>
             </div>
 

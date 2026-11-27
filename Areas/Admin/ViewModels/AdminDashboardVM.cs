@@ -34,11 +34,11 @@ namespace tieudaobadminton.Areas.Admin.ViewModels
         public List<string> BrandLabels { get; set; } = new();
         public List<int> BrandCounts { get; set; } = new();
 
-        // 5. Đối chiếu Bán & Nhập - Lãi suất (%)
+        // 5. Đối chiếu Bán & Nhập - Tỷ suất lợi nhuận (%)
         public decimal TotalImportExpenses { get; set; }  // Tổng tiền vốn đã chi nhập kho
-        public decimal TotalCostOfSoldGoods { get; set; } // Giá vốn của các đơn hàng đã bán
+        public decimal TotalCostOfSoldGoods { get; set; } // Giá vốn hàng bán (COGS)
         public decimal GrossProfit { get; set; }          // Lợi nhuận gộp thực thu
-        public double ProfitMarginPercent { get; set; }   // % Tỷ suất lãi suất bán hàng
+        public double ProfitMarginPercent { get; set; }   // Biên lợi nhuận gộp (%)
     }
 
     public class TopProductItem

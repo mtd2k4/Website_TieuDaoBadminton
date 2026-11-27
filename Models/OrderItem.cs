@@ -1,4 +1,6 @@
-﻿namespace tieudaobadminton.Models
+using System.ComponentModel.DataAnnotations.Schema;
+
+namespace tieudaobadminton.Models
 {
     public class OrderItem
     {
@@ -7,7 +9,9 @@
         public int OrderId { get; set; }
         public Order Order { get; set; } = null!;
 
-        public int? VariantId { get; set; } // nếu muốn có thể map tới ProductVariant
+        public int? VariantId { get; set; }
+        [ForeignKey(nameof(VariantId))]
+        public ProductVariant? Variant { get; set; }
         public string ProductName { get; set; } = "";
 
         public string? Size { get; set; }

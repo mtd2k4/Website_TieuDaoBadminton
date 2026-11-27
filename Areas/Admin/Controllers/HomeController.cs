@@ -56,16 +56,24 @@ namespace tieudaobadminton.Areas.Admin.Controllers
             vm.TotalCustomers = await _users.Users.CountAsync();
             vm.TotalNewsPosts = await _db.NewsPosts.CountAsync();
 
-            // 5. Đối chiếu Bán & Nhập - Lãi suất (%)
+            // 5. Đối chiếu Bán & Nhập - Tỷ suất lợi nhuận (%)
             vm.TotalImportExpenses = await _db.StockReceipts.SumAsync(r => (decimal?)r.TotalImportCost) ?? 0;
-            var receipts = await _db.StockReceipts.Include(r => r.Product).Where(r => r.UnitImportPrice > 0).ToListAsync();
+            var receipts = await _db.StockReceipts.Include(r => r.Product).Where(r => r.UnitImportPrice > 0 && r.QuantityAdded > 0).ToListAsync();
             var doneItems = await _db.OrderItems.Include(i => i.Order).Where(i => i.Order.Status == "Done").ToListAsync();
             
             decimal costSold = 0;
             foreach (var item in doneItems)
             {
-                var r = receipts.OrderByDescending(x => x.CreatedAt).FirstOrDefault(x => x.Product != null && x.Product.Name == item.ProductName);
-                decimal unitCost = r?.UnitImportPrice ?? (Math.Round((item.UnitPrice * 0.62m) / 1000m) * 1000m);
+                var matchedReceipts = receipts.Where(x => x.Product != null && x.Product.Name == item.ProductName).ToList();
+                decimal unitCost;
+                if (matchedReceipts.Any())
+                {
+                    unitCost = Math.Round(matchedReceipts.Sum(x => x.UnitImportPrice * x.QuantityAdded) / matchedReceipts.Sum(x => x.QuantityAdded), 0);
+                }
+                else
+                {
+                    unitCost = Math.Round((item.UnitPrice * 0.62m) / 1000m) * 1000m;
+                }
                 costSold += unitCost * item.Quantity;
             }
             vm.TotalCostOfSoldGoods = costSold;

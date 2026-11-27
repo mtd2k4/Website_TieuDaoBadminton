@@ -7,7 +7,7 @@ using tieudaobadminton.Models;
 namespace tieudaobadminton.Areas.Admin.Controllers
 {
     [Area("Admin")]
-    [Authorize(Roles = "Admin,Staff")]
+    [Authorize(Roles = "Admin")]
     public class BankSettingsController : Controller
     {
         private readonly ApplicationDbContext _db;

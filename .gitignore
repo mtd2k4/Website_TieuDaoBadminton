@@ -482,3 +482,10 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+
+
+# Local thesis & report documents (keep on local PC, exclude from GitHub)
+*.doc
+*.docx
+~$*.doc*
+YEU_CAU_DU_AN_VA_BAO_CAO.md

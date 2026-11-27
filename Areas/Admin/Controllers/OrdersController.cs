@@ -70,7 +70,9 @@ namespace tieudaobadminton.Areas.Admin.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> UpdateStatus(int id, string newStatus)
         {
-            var order = await _db.Orders.FindAsync(id);
+            var order = await _db.Orders
+                .Include(o => o.Items)
+                .FirstOrDefaultAsync(o => o.Id == id);
             if (order == null) return NotFound();
 
             var allowedStatuses = new[] { "Pending", "Shipping", "Done", "Cancelled" };
@@ -78,6 +80,37 @@ namespace tieudaobadminton.Areas.Admin.Controllers
             {
                 TempData["Err"] = "Trạng thái không hợp lệ.";
                 return RedirectToAction(nameof(Detail), new { id });
+            }
+
+            var oldStatus = order.Status;
+            if (oldStatus != "Cancelled" && newStatus == "Cancelled")
+            {
+                // Hoàn trả tồn kho biến thể khi hủy đơn hàng
+                foreach (var item in order.Items)
+                {
+                    if (item.VariantId.HasValue)
+                    {
+                        var variant = await _db.ProductVariants.FindAsync(item.VariantId.Value);
+                        if (variant != null)
+                        {
+                            variant.Stock += item.Quantity;
+                        }
+                    }
+                }
+            }
+            else if (oldStatus == "Cancelled" && newStatus != "Cancelled")
+            {
+                foreach (var item in order.Items)
+                {
+                    if (item.VariantId.HasValue)
+                    {
+                        var variant = await _db.ProductVariants.FindAsync(item.VariantId.Value);
+                        if (variant != null)
+                        {
+                            variant.Stock = Math.Max(0, variant.Stock - item.Quantity);
+                        }
+                    }
+                }
             }
 
             order.Status = newStatus;

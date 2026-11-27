@@ -216,7 +216,7 @@ namespace tieudaobadminton.Areas.Admin.Controllers
         }
 
         // GET: /Admin/StockReceipts/Report
-        // BẢNG THỐNG KÊ ĐỐI CHIẾU BÁN VÀ NHẬP - TÍNH PHẦN TRĂM LÃI SUẤT TỪNG SẢN PHẨM (CÓ PHÂN TRANG)
+        // BẢNG THỐNG KÊ ĐỐI CHIẾU BÁN VÀ NHẬP - TÍNH TỶ SUẤT LỢI NHUẬN TỪNG SẢN PHẨM (CÓ PHÂN TRANG)
         public async Task<IActionResult> Report(
             string? search = null,
             int? categoryId = null,
@@ -255,15 +255,20 @@ namespace tieudaobadminton.Areas.Admin.Controllers
 
                 decimal retailPrice = p.SalePrice ?? p.Price;
 
-                // Đơn giá nhập: Lấy đơn giá nhập gần nhất hoặc trung bình từ phiếu nhập; nếu chưa có phiếu, mặc định định mức ~62% giá niêm yết
+                // Giá vốn đơn vị: Tính bình quân gia quyền từ các phiếu nhập hợp lệ; nếu chưa phát sinh phiếu nhập thì tạm ước lượng định mức 62% giá niêm yết
                 decimal unitCost = 0;
-                if (prodReceipts.Any(r => r.UnitImportPrice > 0))
+                bool isEstimated = false;
+                var validReceipts = prodReceipts.Where(r => r.UnitImportPrice > 0 && r.QuantityAdded > 0).ToList();
+                if (validReceipts.Any())
                 {
-                    unitCost = prodReceipts.OrderByDescending(r => r.CreatedAt).First(r => r.UnitImportPrice > 0).UnitImportPrice;
+                    var totalImportVal = validReceipts.Sum(r => r.UnitImportPrice * r.QuantityAdded);
+                    var totalImportQty = validReceipts.Sum(r => r.QuantityAdded);
+                    unitCost = Math.Round(totalImportVal / totalImportQty, 0);
                 }
                 else
                 {
-                    unitCost = Math.Round((p.Price * 0.62m) / 1000m) * 1000m; // Mức giá vốn chuẩn ngành thể thao
+                    unitCost = Math.Round((p.Price * 0.62m) / 1000m) * 1000m;
+                    isEstimated = true;
                 }
 
                 decimal unitProfit = retailPrice - unitCost;
@@ -284,6 +289,7 @@ namespace tieudaobadminton.Areas.Admin.Controllers
                     BrandName = p.Brand?.Name ?? "-",
                     RetailPrice = retailPrice,
                     UnitCostPrice = unitCost,
+                    IsEstimatedCost = isEstimated,
                     UnitProfit = unitProfit,
                     ProfitMarginPercent = Math.Round(marginPercent, 1),
                     MarkupPercent = Math.Round(markupPercent, 1),

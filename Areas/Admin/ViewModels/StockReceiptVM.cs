@@ -43,10 +43,11 @@ namespace tieudaobadminton.Areas.Admin.ViewModels
         public string BrandName { get; set; } = "";
 
         public decimal RetailPrice { get; set; }        // Giá bán (SalePrice hoặc Price)
-        public decimal UnitCostPrice { get; set; }       // Đơn giá nhập gần nhất (Giá vốn)
-        public decimal UnitProfit { get; set; }          // Lãi trên 1 chiếc = RetailPrice - UnitCostPrice
-        public double ProfitMarginPercent { get; set; }  // % Lãi trên giá bán = UnitProfit / RetailPrice * 100
-        public double MarkupPercent { get; set; }        // % Lãi trên vốn nhập = UnitProfit / UnitCostPrice * 100
+        public decimal UnitCostPrice { get; set; }       // Giá vốn nhập bình quân gia quyền (hoặc ước lượng nếu chưa có phiếu)
+        public bool IsEstimatedCost { get; set; }        // Cờ đánh dấu giá vốn đang ước lượng định mức (62% giá niêm yết)
+        public decimal UnitProfit { get; set; }          // Lợi nhuận gộp đơn vị = RetailPrice - UnitCostPrice
+        public double ProfitMarginPercent { get; set; }  // Biên lợi nhuận gộp (%) = UnitProfit / RetailPrice * 100
+        public double MarkupPercent { get; set; }        // Tỷ lệ chênh lệch trên giá vốn (%) = UnitProfit / UnitCostPrice * 100
 
         public int TotalImportedUnits { get; set; }     // Tổng số lượng đã nhập
         public int TotalSoldUnits { get; set; }         // Tổng số lượng đã bán

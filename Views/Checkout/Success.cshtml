@@ -1,7 +1,7 @@
 @model tieudaobadminton.Models.Order
 @{
     ViewData["Title"] = $"Đặt hàng thành công #{Model.Id:D5}";
-    var method = ViewBag.PaymentMethod as string ?? "COD";
+    var method = ViewBag.PaymentMethod as string ?? Model.PaymentMethod ?? "COD";
     var bank = ViewBag.BankSetting as tieudaobadminton.Models.BankSetting ?? new tieudaobadminton.Models.BankSetting();
     var prefix = string.IsNullOrWhiteSpace(bank.TransferPrefix) ? "DH" : bank.TransferPrefix.Trim().ToUpperInvariant();
     var orderCode = $"{prefix}{Model.Id:D5}";
@@ -159,6 +159,10 @@
                                 }
                             </tbody>
                             <tfoot>
+                                <tr>
+                                    <th colspan="4" class="text-end text-muted">Phí vận chuyển:</th>
+                                    <th class="text-end fw-semibold">@(Model.ShippingFee == 0 ? "Miễn phí (0 đ)" : $"{Model.ShippingFee:n0} đ")</th>
+                                </tr>
                                 @if (Model.DiscountAmount > 0)
                                 {
                                     <tr>

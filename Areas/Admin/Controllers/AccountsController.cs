@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using tieudaobadminton.ViewModels;
@@ -6,7 +6,7 @@ using tieudaobadminton.ViewModels;
 namespace tieudaobadminton.Areas.Admin.Controllers
 {
     [Area("Admin")]
-    [Authorize(Roles = "Admin,Staff")] // chỉ Admin được quản lý tài khoản
+    [Authorize(Roles = "Admin")]
     public class AccountsController : Controller
     {
         private readonly UserManager<IdentityUser> _users;
