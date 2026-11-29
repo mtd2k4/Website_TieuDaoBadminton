@@ -107,7 +107,7 @@
                     @if (User?.Identity?.IsAuthenticated == true)
                     {
                         <div class="dropdown d-none d-md-block">
-                            <button class="btn btn-dark btn-sm rounded-pill px-3 py-2 fw-bold dropdown-toggle d-flex align-items-center gap-2" 
+                            <button class="btn btn-header-user btn-sm rounded-pill px-3 py-2 fw-bold dropdown-toggle d-flex align-items-center gap-2" 
                                     type="button" data-bs-toggle="dropdown">
                                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
                                 <span>@User.Identity!.Name</span>
@@ -358,7 +358,8 @@
             </div>
 
             <!-- Mobile Menu Dropdown (Compact 2-Column App Grid) -->
-            <div class="collapse navbar-collapse d-lg-none py-3 border-top" id="mobileNavPro">
+            <div class="collapse navbar-collapse d-lg-none pt-2 pb-3" id="mobileNavPro">
+                <div class="mobile-nav-panel">
                 <div class="row g-2 mb-3">
                     <div class="col-6">
                         <a class="d-flex align-items-center gap-2 p-2 rounded-3 bg-light border text-decoration-none text-dark fw-bold small" href="/Danh-Muc?cat=vot">
@@ -421,6 +422,7 @@
                         </form>
                     </div>
                 }
+                </div>
             </div>
         </div>
     </header>
